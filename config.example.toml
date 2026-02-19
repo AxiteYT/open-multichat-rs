@@ -1,0 +1,28 @@
+bind_address = "127.0.0.1"
+port = 8787
+
+twitch_channels = ["yourchannel"]
+# YouTube live stream URLs (best-effort scraping, no API key)
+youtube_live_urls = ["https://www.youtube.com/watch?v=VIDEO_ID"]
+
+max_messages = 20
+message_ttl_seconds = 90
+show_platform_icons = true
+buffer_multiplier = 5
+
+dev_mode_mock = false
+mock_message_interval_ms = 1250
+
+[theme]
+font_family = "Space Grotesk, Avenir Next, Segoe UI, sans-serif"
+font_size_px = 18
+line_height = 1.35
+message_gap_px = 8
+username_color = "#EAF2FF"
+message_color = "#F5F7FA"
+shadow_color = "rgba(0, 0, 0, 0.35)"
+fade_out_ms = 600
+slide_distance_px = 12
+# Anchor options: left (default), right, top, bottom
+anchor_overlay = "left"
+anchor_dock = "left"

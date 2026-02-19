@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  background: #f7f6f2;
+  color: #1b1c1f;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 20px 48px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+}
+
+header p {
+  margin: 0 0 24px;
+  color: #4c4f56;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+button {
+  border: none;
+  background: #23262f;
+  color: #ffffff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button:hover {
+  background: #2f3442;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.status-card {
+  border: 1px solid #e6e2da;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #faf9f5;
+}
+
+.status-card h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.status-card p {
+  margin: 0;
+  font-size: 13px;
+  color: #4d515b;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  margin-right: 6px;
+}
+
+.status-pill.online {
+  background: #d2f6e1;
+  color: #106b3a;
+}
+
+.status-pill.offline {
+  background: #f7d9d9;
+  color: #8c2b2b;
+}

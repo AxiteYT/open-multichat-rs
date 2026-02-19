@@ -1,0 +1,9 @@
+/target
+/.obs-sandbox
+/.cargo
+/.rustup
+/.wine
+/.mingw-libs
+/dist
+.DS_Store
+config.toml

@@ -1,0 +1,33 @@
+{
+  "continuationContents": {
+    "liveChatContinuation": {
+      "actions": [
+        {
+          "addChatItemAction": {
+            "item": {
+              "liveChatTextMessageRenderer": {
+                "authorName": { "simpleText": "Alice" },
+                "message": {
+                  "runs": [
+                    { "text": "Hello" },
+                    { "text": " " },
+                    { "text": "world" }
+                  ]
+                },
+                "timestampUsec": "1710000000000000"
+              }
+            }
+          }
+        }
+      ],
+      "continuations": [
+        {
+          "timedContinuationData": {
+            "continuation": "NEXT_CONT",
+            "timeoutMs": 1200
+          }
+        }
+      ]
+    }
+  }
+}

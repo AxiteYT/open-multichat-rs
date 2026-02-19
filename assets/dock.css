@@ -1,0 +1,8 @@
+html,
+body {
+  background: radial-gradient(circle at top, #1f2230, #0c0e14 70%);
+}
+
+#messages {
+  padding: 16px 18px 16px 18px;
+}
