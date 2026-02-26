@@ -7,6 +7,7 @@ use tokio::sync::{broadcast, RwLock};
 use crate::models::{now_millis, ChatMessage};
 
 #[derive(Debug)]
+/// In-memory ring buffer for chat messages with optional TTL pruning.
 pub struct Aggregator {
     buffer: VecDeque<ChatMessage>,
     capacity: usize,
@@ -28,6 +29,7 @@ impl Aggregator {
 
     pub fn push(&mut self, msg: ChatMessage) {
         let now = now_millis();
+        // Keep the buffer tidy before inserting a new message.
         if let Some(ttl) = self.message_ttl {
             self.prune_expired(now, ttl);
         }
@@ -40,6 +42,7 @@ impl Aggregator {
     pub fn snapshot(&self) -> Vec<ChatMessage> {
         let now = now_millis();
         let ttl_ms = self.message_ttl.map(|ttl| ttl.as_millis() as u64);
+        // Filter by TTL and then keep only the most recent max_messages.
         let mut filtered: Vec<ChatMessage> = self
             .buffer
             .iter()
@@ -73,6 +76,7 @@ impl Aggregator {
 }
 
 #[derive(Clone)]
+/// Fan-in path for chat sources: write to the ring buffer and broadcast to SSE clients.
 pub struct MessageIngest {
     aggregator: Arc<RwLock<Aggregator>>,
     broadcaster: broadcast::Sender<ChatMessage>,

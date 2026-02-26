@@ -53,6 +53,7 @@ impl ThemePayload {
 }
 
 pub fn overlay_html(config: &Config) -> String {
+    // Inject the runtime config into the HTML so the overlay can boot without extra requests.
     let overlay_config = OverlayConfig {
         max_messages: config.max_messages,
         message_ttl_seconds: config.message_ttl_seconds,
@@ -84,6 +85,7 @@ pub fn admin_js() -> &'static str {
 }
 
 pub fn dock_html(config: &Config) -> String {
+    // Dock is the same renderer with a dark background + separate anchor setting.
     let overlay_config = OverlayConfig {
         max_messages: config.max_messages,
         message_ttl_seconds: config.message_ttl_seconds,

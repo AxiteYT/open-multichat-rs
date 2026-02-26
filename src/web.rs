@@ -14,6 +14,7 @@ use crate::overlay_frontend;
 use crate::state::AppState;
 
 pub fn build_router(state: AppState) -> Router {
+    // Single router for assets + API endpoints used by OBS Browser Sources.
     Router::new()
         .route("/", get(overlay))
         .route("/overlay", get(overlay))
@@ -103,6 +104,7 @@ async fn api_messages(State(state): State<AppState>) -> impl IntoResponse {
 }
 
 async fn api_stream(State(state): State<AppState>) -> Sse<impl futures_util::Stream<Item = Result<Event, Infallible>>> {
+    // BroadcastStream turns the fan-out channel into a backpressure-friendly SSE stream.
     let rx = state.broadcaster.subscribe();
     let stream = BroadcastStream::new(rx).filter_map(|result| async move {
         match result {

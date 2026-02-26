@@ -40,6 +40,7 @@ pub async fn run_stream(
     ingest: MessageIngest,
     status: Arc<RwLock<StatusState>>,
 ) {
+    // Best-effort polling loop: scrape watch page for config, then use the live chat API.
     let client = Client::builder()
         .user_agent("open-multichat-rs")
         .timeout(Duration::from_secs(15))
@@ -78,6 +79,7 @@ pub async fn run_stream(
 }
 
 async fn fetch_initial_state(client: &Client, url: &str) -> Result<InitialState, YouTubeError> {
+    // Scrape the watch page to extract API key, context, and initial continuation.
     let video_id = extract_video_id(url).ok_or(YouTubeError::InvalidUrl)?;
     let watch_url = format!("https://www.youtube.com/watch?v={video_id}");
     let body = client.get(&watch_url).send().await?.text().await?;
@@ -145,6 +147,7 @@ pub(crate) struct PollResult {
 }
 
 pub fn parse_live_chat_response(value: &Value, channel_label: &str) -> PollResult {
+    // Pull new messages + the next continuation token from a live chat response.
     let continuation = value
         .pointer("/continuationContents/liveChatContinuation");
 
@@ -299,6 +302,7 @@ fn extract_yt_initial_data(body: &str) -> Option<Value> {
 }
 
 fn extract_json_object(body: &str, marker: &str) -> Option<String> {
+    // Naive brace matching for JSON blobs embedded in HTML.
     let start = body.find(marker)? + marker.len();
     let bytes = body.as_bytes();
     let mut idx = start;
@@ -325,6 +329,7 @@ fn extract_json_object(body: &str, marker: &str) -> Option<String> {
 }
 
 fn extract_continuation(value: &Value) -> Option<String> {
+    // Depth-first search for a continuation token in the initial data tree.
     if let Some(obj) = value.as_object() {
         if let Some(live_chat) = obj.get("liveChatRenderer").or_else(|| obj.get("liveChatContinuation")) {
             if let Some(found) = continuation_from_live_chat(live_chat) {

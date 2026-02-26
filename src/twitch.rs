@@ -23,6 +23,7 @@ pub async fn run_twitch(
     ingest: MessageIngest,
     status: Arc<RwLock<StatusState>>,
 ) {
+    // Anonymous IRC read-only connection with reconnect + exponential backoff.
     if channels.is_empty() {
         return;
     }
@@ -62,6 +63,7 @@ async fn connect_and_run(
     let mut reader = BufReader::new(reader);
 
     let nick = format!("justinfan{}", now_millis() % 100_000);
+    // Twitch allows anonymous logins using a "justinfan" nickname and dummy PASS.
     send_line(&mut writer, "PASS SCHMOOPIIE").await?;
     send_line(&mut writer, &format!("NICK {nick}")).await?;
 
@@ -103,6 +105,7 @@ async fn send_line(writer: &mut tokio::net::tcp::OwnedWriteHalf, line: &str) -> 
 }
 
 pub fn parse_privmsg(line: &str) -> Option<ChatMessage> {
+    // Minimal IRC parser: strips tags, extracts PRIVMSG, ignores other commands.
     let mut slice = line;
     if slice.starts_with('@') {
         slice = slice.splitn(2, ' ').nth(1)?;
